@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../../lib/pages/login.page";
-import { registerUser } from "../../lib/datafactory/register";
+import { LoginPage } from "@pages/login.page";
+//import { LoginPage } from "../../lib/pages/login.page";
+import { registerUser } from "@datafactory/register";
+//import { registerUser } from "../../lib/datafactory/register";
 
 test("login without page object", async ({ page }) => {
   await page.goto("https://practicesoftwaretesting.com/");
