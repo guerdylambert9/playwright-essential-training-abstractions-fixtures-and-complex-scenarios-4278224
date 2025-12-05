@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "@pages/login.page";
+import { LoginPage } from "@pages/login/login.page";
 import { registerUser } from "@datafactory/register";
 
 test("login without page object", async ({ page }) => {
@@ -29,7 +29,8 @@ test("login with page object", async ({ page }) => {
   await expect(page.getByTestId("page-title")).toContainText("My account");
 });
 
-test("login with newly registered user", async ({ page }) => {
+test("login with newly registered user", async ({ page, context }) => {
+  const challenge2CustomerAuthFile = ".auth/challenge2custom01.json";
   const email = `test${Date.now()}@test.com`;
   const password = "fjdWEdfs82@";
 
@@ -38,6 +39,11 @@ test("login with newly registered user", async ({ page }) => {
   await loginPage.goto();
   await loginPage.login(email, password);
 
-  await expect(page.getByTestId("nav-menu")).toContainText("Test User");
+  await expect(page.getByTestId("nav-menu")).toContainText("Test2 User2");
+  //await expect(page.getByTestId("nav-menu")).toContainText("Test User");
   await expect(page.getByTestId("page-title")).toContainText("My account");
+
+  // Save storage state as cookies into the file.
+  await page.context().storageState({ path: "customer01AuthFile.json" });
+  await context.storageState({ path: challenge2CustomerAuthFile });
 });

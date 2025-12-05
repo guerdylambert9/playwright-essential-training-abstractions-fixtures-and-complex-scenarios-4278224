@@ -5,8 +5,10 @@ export async function registerUser(email: string, password: string) {
   const createRequestContext = await request.newContext();
   const response = await createRequestContext.post(apiUrl + "/users/register", {
     data: {
-      first_name: "Test",
-      last_name: "User",
+      first_name: "Test2",
+      last_name: "User2",
+      //first_name: "Test",
+      //last_name: "User",
       dob: "2001-01-01",
       phone: "5555555555",
       email: email,

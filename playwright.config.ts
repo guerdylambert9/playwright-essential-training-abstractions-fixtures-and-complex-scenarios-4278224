@@ -31,12 +31,12 @@ export default defineConfig({
     baseURL: "https://practicesoftwaretesting.com",
     testIdAttribute: "data-test",
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "on",
+    trace: "on-first-retry",   //"on",
     actionTimeout: 0,
     ignoreHTTPSErrors: true,
     video: "retain-on-failure",
     screenshot: "only-on-failure",
-    headless: true,
+    headless: false,
   },
 
   /* Configure projects for major browsers */
