@@ -9,5 +9,9 @@ import {
   expect as consoleExpect,
 } from "@fixtures/console.fixture";
 
-export const test = mergeTests(pageTest, consoleTest);
+import {
+  test as pagesTest
+} from "@fixtures/pages.fixture";
+
+export const test = mergeTests(pageTest, consoleTest, pagesTest);
 export const expect = mergeExpects(pageExpect, consoleExpect);
