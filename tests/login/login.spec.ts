@@ -1,6 +1,8 @@
-import { test, expect } from "@fixtures/pages.fixtures";
+//import { test, expect } from "@fixtures/pages.fixture";
+import { test, expect } from "@fixtures/base.fixture";
 import { LoginPage } from "@pages/login/login.page";
 import { registerUser } from "@datafactory/register";
+//import { AccountPage } from "@pages/account/account.page";
 
 test("login without page object", async ({ page }) => {
   await page.goto("https://practicesoftwaretesting.com/");
@@ -42,7 +44,7 @@ test("login with newly registered user", async ({ page }) => {
   await expect(page.getByTestId("page-title")).toContainText("My account");
 });
 
-test("login with fixture", async ({ page, loginPage }) => {
+test("login with fixture", async ({loginPage, accountPage , pageConsole}) => {
   const email = `test${Date.now()}@test.com`;
   const password = "fjdWEdfs82@";
 
@@ -50,6 +52,8 @@ test("login with fixture", async ({ page, loginPage }) => {
   await loginPage.goto();
   await loginPage.login(email, password);
 
-  await expect(page.getByTestId("nav-menu")).toContainText("Test User");
-  await expect(page.getByTestId("page-title")).toContainText("My account");
+  await expect(accountPage.navMenu).toContainText("Test User");
+  await expect(accountPage.pageTitle).toContainText("My account");
+  //await expect(page.getByTestId("nav-menu")).toContainText("Test User");47
+  //await expect(page.getByTestId("page-title")).toContainText("My account");
 });
